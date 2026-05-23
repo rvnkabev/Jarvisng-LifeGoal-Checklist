@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,9 +9,9 @@
       --bg: #f6f7f9;
       --card: #ffffff;
       --text: #17202a;
-      --muted: #6b7280;
+      --muted: #667085;
       --line: #e5e7eb;
-      --primary: #111827;
+      --accent: #2563eb;
       --good: #16a34a;
       --warn: #f59e0b;
       --bad: #dc2626;
@@ -21,10 +21,10 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .wrap {
@@ -34,400 +34,589 @@
     }
 
     header {
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      align-items: flex-start;
-      margin-bottom: 18px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: white;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.2);
     }
 
-    h1, h2, h3 { margin: 0; }
-    h1 { font-size: 30px; }
-    h2 { font-size: 22px; margin-bottom: 12px; }
-    h3 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    h2 { margin: 0 0 12px; font-size: 20px; }
+    h3 { margin: 20px 0 10px; font-size: 17px; }
+    p { margin: 6px 0; }
 
-    .subtitle { color: var(--muted); margin-top: 6px; }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-      margin-bottom: 16px;
+    .meta-box {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      border-radius: 16px;
+      padding: 12px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 20px;
     }
 
-    .scoreBox {
-      padding: 14px;
-      border-radius: 16px;
-      background: #f9fafb;
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+      .wrap { padding: 14px; }
+    }
+
+    .card {
+      background: var(--card);
       border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
     }
 
-    .scoreNum {
-      font-size: 34px;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .section {
-      border-top: 1px solid var(--line);
-      padding-top: 16px;
-      margin-top: 16px;
-    }
-
-    .question {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 12px;
+    .section-title {
+      display: flex;
       align-items: center;
-      padding: 12px 0;
+      justify-content: space-between;
+      gap: 12px;
       border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .question:last-child { border-bottom: 0; }
-    .qText { font-weight: 650; }
-    .qHint { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .pill {
+      font-size: 13px;
+      background: #eef2ff;
+      color: #1d4ed8;
+      border-radius: 999px;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    .q {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 10px 0;
+      background: #fbfdff;
+    }
+
+    .q-title {
+      font-weight: 650;
+      margin-bottom: 10px;
+    }
 
     .buttons {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
-      justify-content: flex-end;
+      gap: 8px;
     }
 
     button {
       border: 1px solid var(--line);
-      background: #fff;
+      background: white;
       color: var(--text);
       padding: 9px 12px;
-      border-radius: 999px;
+      border-radius: 12px;
       cursor: pointer;
-      font-weight: 650;
-      transition: 0.12s ease;
+      font-size: 14px;
+      transition: 0.15s ease;
     }
 
     button:hover { transform: translateY(-1px); }
-    button.active.good { background: var(--good); color: #fff; border-color: var(--good); }
-    button.active.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
-    button.active.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
-    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
-    button.danger { color: var(--bad); }
 
-    .history {
+    button.selected {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      box-shadow: 0 5px 15px rgba(37, 99, 235, 0.22);
+    }
+
+    .yes.selected { background: var(--good); border-color: var(--good); }
+    .warn.selected { background: var(--warn); border-color: var(--warn); }
+    .no.selected { background: var(--bad); border-color: var(--bad); }
+
+    .score-big {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin: 4px 0;
+    }
+
+    .score-label { color: var(--muted); }
+
+    .bar {
+      width: 100%;
+      height: 14px;
+      background: #edf2f7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .bar > div {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .days {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px;
     }
 
-    .dayCell {
+    .day-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 10px;
-      background: #f9fafb;
-      min-height: 86px;
+      background: white;
+      font-size: 14px;
     }
 
-    .dayName { font-weight: 800; }
-    .dateText { color: var(--muted); font-size: 12px; }
-    .dayScore { font-size: 22px; font-weight: 800; margin-top: 6px; }
+    .today {
+      border-color: var(--accent);
+      background: #eff6ff;
+      font-weight: 700;
+    }
 
-    .note {
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .danger {
+      color: var(--bad);
+      border-color: #fecaca;
+      background: #fff5f5;
+    }
+
+    textarea {
       width: 100%;
-      min-height: 72px;
-      resize: vertical;
-      padding: 12px;
+      min-height: 90px;
       border: 1px solid var(--line);
       border-radius: 14px;
+      padding: 12px;
+      resize: vertical;
       font: inherit;
     }
 
-    .small { color: var(--muted); font-size: 13px; }
-
-    @media (max-width: 760px) {
-      header, .question { grid-template-columns: 1fr; display: block; }
-      .grid, .history { grid-template-columns: 1fr; }
-      .buttons { justify-content: flex-start; margin-top: 8px; }
-      .wrap { padding: 14px; }
-    }
+    .small { font-size: 13px; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <div>
-        <h1>Jarvisng Daily Checklist</h1>
-        <div class="subtitle">Target: define personal stability / health. Week starts every Saturday.</div>
+      <h1>Jarvisng Daily Checklist</h1>
+      <p>Target：每日檢查 Physical / Mental / Financial / Relationship / Esteem，計算 10 分滿分。</p>
+      <div class="meta">
+        <div class="meta-box"><strong>Today</strong><br><span id="todayText"></span></div>
+        <div class="meta-box"><strong>Week Cycle</strong><br><span>Day 1 starts every Saturday</span></div>
+        <div class="meta-box"><strong>Timezone</strong><br><span>Hong Kong UTC+8</span></div>
       </div>
-      <button class="primary" onclick="saveToday()">Save Today</button>
     </header>
 
-    <div class="card grid">
-      <div class="scoreBox">
-        <div class="small">Today score</div>
-        <div class="scoreNum"><span id="todayScore">0</span>/10</div>
-      </div>
-      <div class="scoreBox">
-        <div class="small">This week average</div>
-        <div class="scoreNum"><span id="weekAvg">0.0</span>/10</div>
-      </div>
-      <div class="scoreBox">
-        <div class="small">Saved days this week</div>
-        <div class="scoreNum"><span id="savedDays">0</span>/7</div>
-      </div>
-    </div>
+    <div class="grid">
+      <main>
+        <section class="card">
+          <div class="section-title">
+            <h2>Daily Checklist</h2>
+            <span class="pill">Full score: 10</span>
+          </div>
+          <div id="dailyQuestions"></div>
+          <h3>Daily Log / Notes</h3>
+          <textarea id="dailyNote" placeholder="今日觀察：sleep / dopamine / no ruin / relationship / esteem..."></textarea>
+          <div class="actions">
+            <button class="primary" onclick="saveToday()">Save Today</button>
+            <button onclick="loadToday()">Reload Today</button>
+            <button class="danger" onclick="resetToday()">Reset Today</button>
+          </div>
+        </section>
 
-    <div class="card">
-      <h2>Daily Checklist</h2>
-      <div id="dailyQuestions"></div>
+        <section class="card">
+          <div class="section-title">
+            <h2>Weekly Health Checklist</h2>
+            <span class="pill">Extra question</span>
+          </div>
+          <div id="weeklyQuestions"></div>
+          <h3>Weekly Health Notes</h3>
+          <textarea id="weeklyNote" placeholder="例如：右腳痛程度、右耳、面部、痣有沒有變化..."></textarea>
+          <div class="actions">
+            <button class="primary" onclick="saveWeekly()">Save Weekly</button>
+            <button onclick="loadWeekly()">Reload Weekly</button>
+          </div>
+        </section>
+      </main>
 
-      <div class="section">
-        <h3>Daily log / observation</h3>
-        <textarea id="dailyNote" class="note" placeholder="Example: Sleep lack because coffee after 2pm. Planning read at 6pm: yes/no. Any trigger? Any no-ruin decision?"></textarea>
-      </div>
+      <aside>
+        <section class="card">
+          <h2>Today Score</h2>
+          <div class="score-big"><span id="scoreNow">0</span>/10</div>
+          <div class="score-label" id="scoreMeaning">未完成</div>
+          <div class="bar"><div id="scoreBar"></div></div>
+        </section>
 
-      <div class="section" style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="primary" onclick="saveToday()">Save Today</button>
-        <button onclick="loadToday()">Reload Today</button>
-        <button class="danger" onclick="resetToday()">Reset Today</button>
-      </div>
-    </div>
+        <section class="card">
+          <h2>This Week Average</h2>
+          <div class="score-big"><span id="avgScore">0</span>/10</div>
+          <p class="small">Average is calculated from saved days only.</p>
+          <div class="bar"><div id="avgBar"></div></div>
+        </section>
 
-    <div class="card">
-      <h2>7-Day Weekly Record</h2>
-      <div class="history" id="history"></div>
-    </div>
-
-    <div class="card">
-      <h2>Weekly Checklist: Health Review</h2>
-      <div class="small" style="margin-bottom:12px;">Answer once per week. This does not change daily score; it is for body-risk observation.</div>
-      <div id="weeklyQuestions"></div>
-      <div class="section">
-        <h3>Weekly health note</h3>
-        <textarea id="weeklyNote" class="note" placeholder="Example: Right leg pain 2/10, right ear weird feeling improved, facial issue no change, mole check needed."></textarea>
-      </div>
-      <div class="section" style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="primary" onclick="saveWeekly()">Save Weekly Review</button>
-        <button onclick="loadWeekly()">Reload Weekly Review</button>
-      </div>
+        <section class="card">
+          <h2>7-Day Record</h2>
+          <div class="days" id="sevenDays"></div>
+        </section>
+      </aside>
     </div>
   </div>
 
   <script>
+    const START_DATE_HK = "2026-05-23";
+    const STORAGE_KEY = "jarvisng_daily_checklist_v1";
+    const WEEKLY_KEY = "jarvisng_weekly_health_v1";
+
     const dailyQuestions = [
-      { id: "sleep", group: "Physical stability", text: "Sleep hours?", hint: "Good / Lack sleep", weight: 1 },
-      { id: "exercise", group: "Physical stability", text: "Exercise planning?", hint: "Tuesday and Thursday, twice a week", weight: 1 },
-      { id: "adhdDrug", group: "Physical stability", text: "ADHD drug?", hint: "Taken as planned?", weight: 1 },
-      { id: "coffee", group: "Physical stability", text: "Coffee controlled?", hint: "No late / excessive coffee", weight: 1 },
-      { id: "eat", group: "Physical stability", text: "Eat stable?", hint: "Meal + nut", weight: 1 },
-      { id: "dopamine", group: "Mental stability", text: "Dopamine baseline stable?", hint: "No uncontrolled high dopamine: YouTube / 美女", weight: 1 },
-      { id: "reward", group: "Mental stability", text: "Reward system followed?", hint: "Use star/reward, not chaos", weight: 1 },
-      { id: "planning", group: "Mental stability", text: "Planning done?", hint: "Read ToDoList at 6:00pm; bonus: 整理 log", weight: 1 },
-      { id: "layer4", group: "Financial stability", text: "Layer 4 emergency fund > 26 months?", hint: "No ruin first", weight: 1 },
-      { id: "relationshipEsteem", group: "Bonus: relationship / esteem", text: "Relationship / esteem action?", hint: "Cook for wife / tidy home / friend / esteem", weight: 1 }
+      {
+        id: "sleep",
+        category: "Physical stability",
+        text: "Sleep hours?",
+        options: [
+          { label: "Good", value: 1 },
+          { label: "Lack sleep", value: 0 },
+          { label: "Middle", value: 0.5 }
+        ]
+      },
+      {
+        id: "exercise",
+        category: "Physical stability",
+        text: "Exercise / Planning? Tuesday and Thursday twice a week",
+        options: [
+          { label: "Done / Planned", value: 1 },
+          { label: "Partial", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      },
+      {
+        id: "adhdDrug",
+        category: "Physical stability",
+        text: "ADHD drug?",
+        options: [
+          { label: "Follow plan", value: 1 },
+          { label: "Need review", value: 0.5 },
+          { label: "Miss / chaotic", value: 0 }
+        ]
+      },
+      {
+        id: "coffee",
+        category: "Physical stability",
+        text: "Coffee controlled?",
+        options: [
+          { label: "Controlled", value: 1 },
+          { label: "Slightly over", value: 0.5 },
+          { label: "Uncontrolled", value: 0 }
+        ]
+      },
+      {
+        id: "eatNut",
+        category: "Physical stability",
+        text: "Eat / Nut?",
+        options: [
+          { label: "Good", value: 1 },
+          { label: "Partial", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      },
+      {
+        id: "dopamine",
+        category: "Mental stability",
+        text: "Dopamine baseline: No uncontrolled high dopamine? YouTube / 美女?",
+        options: [
+          { label: "Controlled", value: 1 },
+          { label: "Some pull", value: 0.5 },
+          { label: "Uncontrolled", value: 0 }
+        ]
+      },
+      {
+        id: "rewardSystem",
+        category: "Mental stability",
+        text: "Reward system used correctly?",
+        options: [
+          { label: "Yes", value: 1 },
+          { label: "Partial", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      },
+      {
+        id: "planning",
+        category: "Mental stability",
+        text: "Planning: read ToDoList at 6:00pm / bonus 整理 log?",
+        options: [
+          { label: "Done", value: 1 },
+          { label: "Partial", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      },
+      {
+        id: "layer4",
+        category: "Financial stability",
+        text: "Layer 4 emergency fund > 26 months?",
+        options: [
+          { label: "Yes", value: 1 },
+          { label: "Need check", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      },
+      {
+        id: "relationshipEsteem",
+        category: "Bonus: Relationship / Esteem",
+        text: "Cook for wife / tidy home / esteem action?",
+        options: [
+          { label: "Done", value: 1 },
+          { label: "Partial", value: 0.5 },
+          { label: "No", value: 0 }
+        ]
+      }
     ];
 
     const weeklyQuestions = [
-      { id: "rightLeg", text: "Right leg pain?", hint: "Any pain this week?" },
-      { id: "rightEar", text: "Right ear weird feeling?", hint: "Any abnormal feeling?" },
-      { id: "facial", text: "Facial issue?", hint: "Any face/skin/nerve concern?" },
-      { id: "mole", text: "Bonus: 痣 check?", hint: "Any change in size, shape, color, bleeding, pain?" }
+      { id: "rightLegPain", text: "Right leg pain?" },
+      { id: "rightEar", text: "Right ear?" },
+      { id: "facial", text: "Facial?" },
+      { id: "mole", text: "Bonus 痣?" }
     ];
 
-    const state = { daily: {}, weekly: {} };
+    let dailyAnswers = {};
+    let weeklyAnswers = {};
 
-    function dateKey(date = new Date()) {
-      return date.toISOString().slice(0, 10);
+    function hkTodayDate() {
+      const now = new Date();
+      const hk = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Hong_Kong" }));
+      const y = hk.getFullYear();
+      const m = String(hk.getMonth() + 1).padStart(2, "0");
+      const d = String(hk.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
     }
 
-    function getSaturday(date = new Date()) {
-      const d = new Date(date);
-      d.setHours(0, 0, 0, 0);
-      const day = d.getDay();
-      const diff = (day - 6 + 7) % 7;
-      d.setDate(d.getDate() - diff);
-      return d;
+    function parseDate(dateStr) {
+      const [y, m, d] = dateStr.split("-").map(Number);
+      return new Date(Date.UTC(y, m - 1, d));
     }
 
-    function weekKey(date = new Date()) {
-      return dateKey(getSaturday(date));
+    function daysBetween(a, b) {
+      return Math.floor((parseDate(b) - parseDate(a)) / 86400000);
     }
 
-    function answerButtons(questionId, type = "daily") {
-      const options = [
-        { label: "Good", value: 1, cls: "good" },
-        { label: "Partial", value: 0.5, cls: "warn" },
-        { label: "No", value: 0, cls: "bad" }
-      ];
-      return `<div class="buttons">${options.map(o =>
-        `<button class="${o.cls}" data-type="${type}" data-id="${questionId}" data-value="${o.value}" onclick="setAnswer('${type}','${questionId}',${o.value})">${o.label}</button>`
-      ).join("")}</div>`;
+    function addDays(dateStr, n) {
+      const d = parseDate(dateStr);
+      d.setUTCDate(d.getUTCDate() + n);
+      return d.toISOString().slice(0, 10);
+    }
+
+    function currentWeekStart() {
+      const today = hkTodayDate();
+      const diff = Math.max(0, daysBetween(START_DATE_HK, today));
+      const cycleDay = diff % 7;
+      return addDays(today, -cycleDay);
+    }
+
+    function dayLabel(dateStr) {
+      const diff = Math.max(0, daysBetween(currentWeekStart(), dateStr));
+      return `Day ${diff + 1}`;
+    }
+
+    function getStore() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    }
+
+    function setStore(data) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    function getWeeklyStore() {
+      return JSON.parse(localStorage.getItem(WEEKLY_KEY) || "{}");
+    }
+
+    function setWeeklyStore(data) {
+      localStorage.setItem(WEEKLY_KEY, JSON.stringify(data));
     }
 
     function renderDailyQuestions() {
       const root = document.getElementById("dailyQuestions");
-      let currentGroup = "";
+      let lastCategory = "";
       root.innerHTML = dailyQuestions.map(q => {
-        const groupTitle = q.group !== currentGroup ? `<div class="section"><h3>${q.group}</h3></div>` : "";
-        currentGroup = q.group;
-        return `${groupTitle}
-          <div class="question">
-            <div>
-              <div class="qText">${q.text}</div>
-              <div class="qHint">${q.hint}</div>
-            </div>
-            ${answerButtons(q.id, "daily")}
-          </div>`;
+        const categoryHtml = q.category !== lastCategory ? `<h3>${q.category}</h3>` : "";
+        lastCategory = q.category;
+        const buttons = q.options.map(opt => `
+          <button
+            class="${opt.value === 1 ? 'yes' : opt.value === 0.5 ? 'warn' : 'no'} ${dailyAnswers[q.id] === opt.value ? 'selected' : ''}"
+            onclick="setDailyAnswer('${q.id}', ${opt.value})"
+          >${opt.label}</button>
+        `).join("");
+        return `
+          ${categoryHtml}
+          <div class="q">
+            <div class="q-title">${q.text}</div>
+            <div class="buttons">${buttons}</div>
+          </div>
+        `;
       }).join("");
     }
 
     function renderWeeklyQuestions() {
       const root = document.getElementById("weeklyQuestions");
-      root.innerHTML = weeklyQuestions.map(q => `
-        <div class="question">
-          <div>
-            <div class="qText">${q.text}</div>
-            <div class="qHint">${q.hint}</div>
+      root.innerHTML = weeklyQuestions.map(q => {
+        const opts = ["Good / No issue", "Mild", "Need attention"];
+        const buttons = opts.map(label => `
+          <button
+            class="${label.includes('Good') ? 'yes' : label.includes('Mild') ? 'warn' : 'no'} ${weeklyAnswers[q.id] === label ? 'selected' : ''}"
+            onclick="setWeeklyAnswer('${q.id}', '${label}')"
+          >${label}</button>
+        `).join("");
+        return `
+          <div class="q">
+            <div class="q-title">${q.text}</div>
+            <div class="buttons">${buttons}</div>
           </div>
-          ${answerButtons(q.id, "weekly")}
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    function setAnswer(type, id, value) {
-      state[type][id] = value;
-      updateButtons();
+    function setDailyAnswer(id, value) {
+      dailyAnswers[id] = value;
+      renderDailyQuestions();
       updateScore();
     }
 
-    function updateButtons() {
-      document.querySelectorAll("button[data-id]").forEach(btn => {
-        const type = btn.dataset.type;
-        const id = btn.dataset.id;
-        const value = Number(btn.dataset.value);
-        btn.classList.toggle("active", state[type][id] === value);
-      });
+    function setWeeklyAnswer(id, value) {
+      weeklyAnswers[id] = value;
+      renderWeeklyQuestions();
     }
 
-    function calcTodayScore() {
-      return dailyQuestions.reduce((sum, q) => sum + (Number(state.daily[q.id]) || 0) * q.weight, 0);
+    function calculateScore() {
+      const total = dailyQuestions.reduce((sum, q) => sum + Number(dailyAnswers[q.id] ?? 0), 0);
+      return Math.round(total * 10) / 10;
+    }
+
+    function scoreMeaning(score) {
+      if (score >= 8) return "Stable：今日系統大致安全";
+      if (score >= 6) return "Acceptable：可運作，但要留意弱點";
+      if (score >= 4) return "Warning：今日容易被 dopamine / fatigue 拉走";
+      return "Risk：優先做 no ruin recovery";
     }
 
     function updateScore() {
-      document.getElementById("todayScore").textContent = calcTodayScore().toFixed(1).replace(".0", "");
-      renderHistory();
+      const score = calculateScore();
+      document.getElementById("scoreNow").textContent = score;
+      document.getElementById("scoreMeaning").textContent = scoreMeaning(score);
+      document.getElementById("scoreBar").style.width = `${score * 10}%`;
     }
 
     function saveToday() {
-      const key = "daily-" + dateKey();
-      const record = {
-        date: dateKey(),
-        week: weekKey(),
-        answers: state.daily,
+      const today = hkTodayDate();
+      const data = getStore();
+      data[today] = {
+        score: calculateScore(),
+        answers: dailyAnswers,
         note: document.getElementById("dailyNote").value,
-        score: calcTodayScore(),
         savedAt: new Date().toISOString()
       };
-      localStorage.setItem(key, JSON.stringify(record));
-      renderHistory();
-      alert("Today saved: " + record.score + "/10");
+      setStore(data);
+      renderSevenDays();
+      alert(`Saved ${today}: ${data[today].score}/10`);
     }
 
     function loadToday() {
-      const raw = localStorage.getItem("daily-" + dateKey());
-      state.daily = {};
-      document.getElementById("dailyNote").value = "";
-      if (raw) {
-        const record = JSON.parse(raw);
-        state.daily = record.answers || {};
-        document.getElementById("dailyNote").value = record.note || "";
-      }
-      updateButtons();
+      const today = hkTodayDate();
+      const data = getStore()[today];
+      dailyAnswers = data?.answers || {};
+      document.getElementById("dailyNote").value = data?.note || "";
+      renderDailyQuestions();
       updateScore();
     }
 
     function resetToday() {
-      if (!confirm("Reset today answers on screen? Saved localStorage record will remain unless you save again.")) return;
-      state.daily = {};
+      dailyAnswers = {};
       document.getElementById("dailyNote").value = "";
-      updateButtons();
+      renderDailyQuestions();
       updateScore();
     }
 
-    function getWeekDates() {
-      const start = getSaturday();
-      return Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(start);
-        d.setDate(start.getDate() + i);
-        return d;
-      });
-    }
-
-    function renderHistory() {
-      const root = document.getElementById("history");
-      const days = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
-      let total = 0;
-      let count = 0;
-
-      root.innerHTML = getWeekDates().map((d, i) => {
-        const key = dateKey(d);
-        const raw = localStorage.getItem("daily-" + key);
-        let scoreText = "—";
-        let note = "Not saved";
-        if (raw) {
-          const record = JSON.parse(raw);
-          scoreText = `${record.score}/10`;
-          note = record.note ? record.note.slice(0, 80) : "Saved";
-          total += Number(record.score) || 0;
-          count += 1;
-        }
-        return `<div class="dayCell">
-          <div class="dayName">Day ${i + 1} · ${days[i]}</div>
-          <div class="dateText">${key}</div>
-          <div class="dayScore">${scoreText}</div>
-          <div class="small">${note}</div>
-        </div>`;
-      }).join("");
-
-      document.getElementById("savedDays").textContent = count;
-      document.getElementById("weekAvg").textContent = count ? (total / count).toFixed(1) : "0.0";
-    }
-
     function saveWeekly() {
-      const key = "weekly-" + weekKey();
-      const record = {
-        weekStart: weekKey(),
-        answers: state.weekly,
+      const weekStart = currentWeekStart();
+      const data = getWeeklyStore();
+      data[weekStart] = {
+        answers: weeklyAnswers,
         note: document.getElementById("weeklyNote").value,
         savedAt: new Date().toISOString()
       };
-      localStorage.setItem(key, JSON.stringify(record));
-      alert("Weekly review saved.");
+      setWeeklyStore(data);
+      alert(`Weekly health saved: week start ${weekStart}`);
     }
 
     function loadWeekly() {
-      const raw = localStorage.getItem("weekly-" + weekKey());
-      state.weekly = {};
-      document.getElementById("weeklyNote").value = "";
-      if (raw) {
-        const record = JSON.parse(raw);
-        state.weekly = record.answers || {};
-        document.getElementById("weeklyNote").value = record.note || "";
-      }
-      updateButtons();
+      const weekStart = currentWeekStart();
+      const data = getWeeklyStore()[weekStart];
+      weeklyAnswers = data?.answers || {};
+      document.getElementById("weeklyNote").value = data?.note || "";
+      renderWeeklyQuestions();
     }
 
-    renderDailyQuestions();
-    renderWeeklyQuestions();
-    loadToday();
-    loadWeekly();
-    renderHistory();
+    function renderSevenDays() {
+      const data = getStore();
+      const start = currentWeekStart();
+      const today = hkTodayDate();
+      const rows = [];
+      let sum = 0;
+      let count = 0;
+
+      for (let i = 0; i < 7; i++) {
+        const date = addDays(start, i);
+        const record = data[date];
+        const isToday = date === today;
+        const score = record ? `${record.score}/10` : "—";
+        if (record) { sum += Number(record.score); count++; }
+        rows.push(`
+          <div class="day-row ${isToday ? 'today' : ''}">
+            <span>${dayLabel(date)} · ${date}</span>
+            <strong>${score}</strong>
+          </div>
+        `);
+      }
+
+      document.getElementById("sevenDays").innerHTML = rows.join("");
+      const avg = count ? Math.round((sum / count) * 10) / 10 : 0;
+      document.getElementById("avgScore").textContent = avg;
+      document.getElementById("avgBar").style.width = `${avg * 10}%`;
+    }
+
+    function init() {
+      const today = hkTodayDate();
+      document.getElementById("todayText").textContent = `${today} · ${dayLabel(today)}`;
+      loadToday();
+      loadWeekly();
+      renderSevenDays();
+    }
+
+    init();
   </script>
 </body>
 </html>
