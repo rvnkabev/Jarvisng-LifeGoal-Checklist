@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jarvisng Daily Checklist</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --card: #ffffff;
+      --text: #17202a;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --primary: #111827;
+      --good: #16a34a;
+      --warn: #f59e0b;
+      --bad: #dc2626;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { margin: 0; }
+    h1 { font-size: 30px; }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h3 { font-size: 16px; margin-bottom: 10px; color: var(--primary); }
+
+    .subtitle { color: var(--muted); margin-top: 6px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .scoreBox {
+      padding: 14px;
+      border-radius: 16px;
+      background: #f9fafb;
+      border: 1px solid var(--line);
+    }
+
+    .scoreNum {
+      font-size: 34px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .section {
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+      margin-top: 16px;
+    }
+
+    .question {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .question:last-child { border-bottom: 0; }
+    .qText { font-weight: 650; }
+    .qHint { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    button {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 650;
+      transition: 0.12s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+    button.active.good { background: var(--good); color: #fff; border-color: var(--good); }
+    button.active.warn { background: var(--warn); color: #fff; border-color: var(--warn); }
+    button.active.bad { background: var(--bad); color: #fff; border-color: var(--bad); }
+    button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    button.danger { color: var(--bad); }
+
+    .history {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .dayCell {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      background: #f9fafb;
+      min-height: 86px;
+    }
+
+    .dayName { font-weight: 800; }
+    .dateText { color: var(--muted); font-size: 12px; }
+    .dayScore { font-size: 22px; font-weight: 800; margin-top: 6px; }
+
+    .note {
+      width: 100%;
+      min-height: 72px;
+      resize: vertical;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font: inherit;
+    }
+
+    .small { color: var(--muted); font-size: 13px; }
+
+    @media (max-width: 760px) {
+      header, .question { grid-template-columns: 1fr; display: block; }
+      .grid, .history { grid-template-columns: 1fr; }
+      .buttons { justify-content: flex-start; margin-top: 8px; }
+      .wrap { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Jarvisng Daily Checklist</h1>
+        <div class="subtitle">Target: define personal stability / health. Week starts every Saturday.</div>
+      </div>
+      <button class="primary" onclick="saveToday()">Save Today</button>
+    </header>
+
+    <div class="card grid">
+      <div class="scoreBox">
+        <div class="small">Today score</div>
+        <div class="scoreNum"><span id="todayScore">0</span>/10</div>
+      </div>
+      <div class="scoreBox">
+        <div class="small">This week average</div>
+        <div class="scoreNum"><span id="weekAvg">0.0</span>/10</div>
+      </div>
+      <div class="scoreBox">
+        <div class="small">Saved days this week</div>
+        <div class="scoreNum"><span id="savedDays">0</span>/7</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Daily Checklist</h2>
+      <div id="dailyQuestions"></div>
+
+      <div class="section">
+        <h3>Daily log / observation</h3>
+        <textarea id="dailyNote" class="note" placeholder="Example: Sleep lack because coffee after 2pm. Planning read at 6pm: yes/no. Any trigger? Any no-ruin decision?"></textarea>
+      </div>
+
+      <div class="section" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="primary" onclick="saveToday()">Save Today</button>
+        <button onclick="loadToday()">Reload Today</button>
+        <button class="danger" onclick="resetToday()">Reset Today</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>7-Day Weekly Record</h2>
+      <div class="history" id="history"></div>
+    </div>
+
+    <div class="card">
+      <h2>Weekly Checklist: Health Review</h2>
+      <div class="small" style="margin-bottom:12px;">Answer once per week. This does not change daily score; it is for body-risk observation.</div>
+      <div id="weeklyQuestions"></div>
+      <div class="section">
+        <h3>Weekly health note</h3>
+        <textarea id="weeklyNote" class="note" placeholder="Example: Right leg pain 2/10, right ear weird feeling improved, facial issue no change, mole check needed."></textarea>
+      </div>
+      <div class="section" style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="primary" onclick="saveWeekly()">Save Weekly Review</button>
+        <button onclick="loadWeekly()">Reload Weekly Review</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dailyQuestions = [
+      { id: "sleep", group: "Physical stability", text: "Sleep hours?", hint: "Good / Lack sleep", weight: 1 },
+      { id: "exercise", group: "Physical stability", text: "Exercise planning?", hint: "Tuesday and Thursday, twice a week", weight: 1 },
+      { id: "adhdDrug", group: "Physical stability", text: "ADHD drug?", hint: "Taken as planned?", weight: 1 },
+      { id: "coffee", group: "Physical stability", text: "Coffee controlled?", hint: "No late / excessive coffee", weight: 1 },
+      { id: "eat", group: "Physical stability", text: "Eat stable?", hint: "Meal + nut", weight: 1 },
+      { id: "dopamine", group: "Mental stability", text: "Dopamine baseline stable?", hint: "No uncontrolled high dopamine: YouTube / 美女", weight: 1 },
+      { id: "reward", group: "Mental stability", text: "Reward system followed?", hint: "Use star/reward, not chaos", weight: 1 },
+      { id: "planning", group: "Mental stability", text: "Planning done?", hint: "Read ToDoList at 6:00pm; bonus: 整理 log", weight: 1 },
+      { id: "layer4", group: "Financial stability", text: "Layer 4 emergency fund > 26 months?", hint: "No ruin first", weight: 1 },
+      { id: "relationshipEsteem", group: "Bonus: relationship / esteem", text: "Relationship / esteem action?", hint: "Cook for wife / tidy home / friend / esteem", weight: 1 }
+    ];
+
+    const weeklyQuestions = [
+      { id: "rightLeg", text: "Right leg pain?", hint: "Any pain this week?" },
+      { id: "rightEar", text: "Right ear weird feeling?", hint: "Any abnormal feeling?" },
+      { id: "facial", text: "Facial issue?", hint: "Any face/skin/nerve concern?" },
+      { id: "mole", text: "Bonus: 痣 check?", hint: "Any change in size, shape, color, bleeding, pain?" }
+    ];
+
+    const state = { daily: {}, weekly: {} };
+
+    function dateKey(date = new Date()) {
+      return date.toISOString().slice(0, 10);
+    }
+
+    function getSaturday(date = new Date()) {
+      const d = new Date(date);
+      d.setHours(0, 0, 0, 0);
+      const day = d.getDay();
+      const diff = (day - 6 + 7) % 7;
+      d.setDate(d.getDate() - diff);
+      return d;
+    }
+
+    function weekKey(date = new Date()) {
+      return dateKey(getSaturday(date));
+    }
+
+    function answerButtons(questionId, type = "daily") {
+      const options = [
+        { label: "Good", value: 1, cls: "good" },
+        { label: "Partial", value: 0.5, cls: "warn" },
+        { label: "No", value: 0, cls: "bad" }
+      ];
+      return `<div class="buttons">${options.map(o =>
+        `<button class="${o.cls}" data-type="${type}" data-id="${questionId}" data-value="${o.value}" onclick="setAnswer('${type}','${questionId}',${o.value})">${o.label}</button>`
+      ).join("")}</div>`;
+    }
+
+    function renderDailyQuestions() {
+      const root = document.getElementById("dailyQuestions");
+      let currentGroup = "";
+      root.innerHTML = dailyQuestions.map(q => {
+        const groupTitle = q.group !== currentGroup ? `<div class="section"><h3>${q.group}</h3></div>` : "";
+        currentGroup = q.group;
+        return `${groupTitle}
+          <div class="question">
+            <div>
+              <div class="qText">${q.text}</div>
+              <div class="qHint">${q.hint}</div>
+            </div>
+            ${answerButtons(q.id, "daily")}
+          </div>`;
+      }).join("");
+    }
+
+    function renderWeeklyQuestions() {
+      const root = document.getElementById("weeklyQuestions");
+      root.innerHTML = weeklyQuestions.map(q => `
+        <div class="question">
+          <div>
+            <div class="qText">${q.text}</div>
+            <div class="qHint">${q.hint}</div>
+          </div>
+          ${answerButtons(q.id, "weekly")}
+        </div>
+      `).join("");
+    }
+
+    function setAnswer(type, id, value) {
+      state[type][id] = value;
+      updateButtons();
+      updateScore();
+    }
+
+    function updateButtons() {
+      document.querySelectorAll("button[data-id]").forEach(btn => {
+        const type = btn.dataset.type;
+        const id = btn.dataset.id;
+        const value = Number(btn.dataset.value);
+        btn.classList.toggle("active", state[type][id] === value);
+      });
+    }
+
+    function calcTodayScore() {
+      return dailyQuestions.reduce((sum, q) => sum + (Number(state.daily[q.id]) || 0) * q.weight, 0);
+    }
+
+    function updateScore() {
+      document.getElementById("todayScore").textContent = calcTodayScore().toFixed(1).replace(".0", "");
+      renderHistory();
+    }
+
+    function saveToday() {
+      const key = "daily-" + dateKey();
+      const record = {
+        date: dateKey(),
+        week: weekKey(),
+        answers: state.daily,
+        note: document.getElementById("dailyNote").value,
+        score: calcTodayScore(),
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem(key, JSON.stringify(record));
+      renderHistory();
+      alert("Today saved: " + record.score + "/10");
+    }
+
+    function loadToday() {
+      const raw = localStorage.getItem("daily-" + dateKey());
+      state.daily = {};
+      document.getElementById("dailyNote").value = "";
+      if (raw) {
+        const record = JSON.parse(raw);
+        state.daily = record.answers || {};
+        document.getElementById("dailyNote").value = record.note || "";
+      }
+      updateButtons();
+      updateScore();
+    }
+
+    function resetToday() {
+      if (!confirm("Reset today answers on screen? Saved localStorage record will remain unless you save again.")) return;
+      state.daily = {};
+      document.getElementById("dailyNote").value = "";
+      updateButtons();
+      updateScore();
+    }
+
+    function getWeekDates() {
+      const start = getSaturday();
+      return Array.from({ length: 7 }, (_, i) => {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        return d;
+      });
+    }
+
+    function renderHistory() {
+      const root = document.getElementById("history");
+      const days = ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"];
+      let total = 0;
+      let count = 0;
+
+      root.innerHTML = getWeekDates().map((d, i) => {
+        const key = dateKey(d);
+        const raw = localStorage.getItem("daily-" + key);
+        let scoreText = "—";
+        let note = "Not saved";
+        if (raw) {
+          const record = JSON.parse(raw);
+          scoreText = `${record.score}/10`;
+          note = record.note ? record.note.slice(0, 80) : "Saved";
+          total += Number(record.score) || 0;
+          count += 1;
+        }
+        return `<div class="dayCell">
+          <div class="dayName">Day ${i + 1} · ${days[i]}</div>
+          <div class="dateText">${key}</div>
+          <div class="dayScore">${scoreText}</div>
+          <div class="small">${note}</div>
+        </div>`;
+      }).join("");
+
+      document.getElementById("savedDays").textContent = count;
+      document.getElementById("weekAvg").textContent = count ? (total / count).toFixed(1) : "0.0";
+    }
+
+    function saveWeekly() {
+      const key = "weekly-" + weekKey();
+      const record = {
+        weekStart: weekKey(),
+        answers: state.weekly,
+        note: document.getElementById("weeklyNote").value,
+        savedAt: new Date().toISOString()
+      };
+      localStorage.setItem(key, JSON.stringify(record));
+      alert("Weekly review saved.");
+    }
+
+    function loadWeekly() {
+      const raw = localStorage.getItem("weekly-" + weekKey());
+      state.weekly = {};
+      document.getElementById("weeklyNote").value = "";
+      if (raw) {
+        const record = JSON.parse(raw);
+        state.weekly = record.answers || {};
+        document.getElementById("weeklyNote").value = record.note || "";
+      }
+      updateButtons();
+    }
+
+    renderDailyQuestions();
+    renderWeeklyQuestions();
+    loadToday();
+    loadWeekly();
+    renderHistory();
+  </script>
+</body>
+</html>
